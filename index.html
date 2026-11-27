@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -12,6 +14,14 @@
   <p>Some thoughts</p>
   <ul>
     <li><a href="/pages/llms_scourge.html">29/10/2025 - LLMs are a scourge on juniors</href></li>
+  </ul>
+
+  <p>Notes</p>
+  <ul>
+    {% assign notes = site.pages | where_exp: "p", "p.path contains 'notes/'" | sort: "path" %}
+    {% for p in notes %}
+      <li><a href="{{ p.url }}">{{ p.name | remove: ".md" }}</a></li>
+    {% endfor %}
   </ul>
 
   </body>
