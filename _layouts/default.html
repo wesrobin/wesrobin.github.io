@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ page.name | remove ".md" }}</title>
+    <title>{{ page.name }}</title>
   </head>
   <body>
     <p><a href="/">Home</a></p>
+    <h1>{{ page.name | remove: ".md" }}</h1>
     {{ content }}
   </body>
 </html>
