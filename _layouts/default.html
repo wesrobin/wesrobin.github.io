@@ -8,6 +8,8 @@
   <body>
     <p><a href="/">Home</a></p>
     <h1>{{ page.name | remove: ".md" }}</h1>
+    {% assign updated = site.data.updated[page.path] %}
+    {% if updated %}<p>Last updated {{ updated | date: "%-d %B %Y" }}</p>{% endif %}
     {{ content }}
   </body>
 </html>
